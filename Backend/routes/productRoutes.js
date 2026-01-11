@@ -1,6 +1,14 @@
-const express= require("express").Router();
-const {getAllUsers}= require("../controllers/productController");
+const express = require('express');
+const router = express.Router();
+const productController = require('../controllers/productController');
 
-express.get("/getallUsers",getAllUsers);
+// Public
+router.get('/', productController.getProducts);
+router.get('/:id', productController.getProductById);
 
-module.exports= express;
+// Admin / protected (for now no auth middleware)
+router.post('/', productController.createProduct);
+router.put('/:id', productController.updateProduct);
+router.delete('/:id', productController.deleteProduct);
+
+module.exports = router;
